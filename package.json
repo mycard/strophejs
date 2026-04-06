@@ -80,9 +80,6 @@
     "terser": "^5.10.0",
     "xhr2": "^0.2.1"
   },
-  "dependencies": {
-    "abab": "^2.0.3"
-  },
   "optionalDependencies": {
     "@xmldom/xmldom": "^0.8.12",
     "ws": "^8.5.0"

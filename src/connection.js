@@ -5,8 +5,7 @@ import TimedHandler from './timed-handler';
 import { $build, $iq, $pres } from './builder';
 import { Status } from './constants';
 import { Strophe } from './core';
-import { addCookies, getText } from './utils';
-import { atob, btoa } from 'abab';
+import { addCookies, getText, arrayBufToBase64, stringToArrayBuf } from './utils';
 
 /** Class: Strophe.Connection
  *  XMPP Connection manager.
@@ -1453,7 +1452,8 @@ export default class Connection {
             });
             if (this._sasl_mechanism.isClientFirst) {
                 const response = this._sasl_mechanism.clientChallenge(this);
-                request_auth_exchange.t(btoa(response));
+                // Use UTF-8 safe base64 to support non-Latin1 authcid (e.g. Chinese usernames).
+                request_auth_exchange.t(arrayBufToBase64(stringToArrayBuf(response)));
             }
             this.send(request_auth_exchange.tree());
             mechanism_found = true;

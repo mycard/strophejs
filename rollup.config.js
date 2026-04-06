@@ -57,7 +57,7 @@ export default [
     // CommonJS (for Node) and ES module (for bundlers) build.
     {
         input: 'src/strophe.js',
-        external: ['window', 'abab'],
+        external: ['window'],
         output: [
             { file: pkg.main, format: 'cjs' },
             { file: pkg.module, format: 'es' }
